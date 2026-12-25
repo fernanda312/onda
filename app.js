@@ -1,7 +1,7 @@
 
 function enc(){try{return JSON.parse(localStorage.onda_enc||'[]')}catch(e){return[]}}
 function guardarEnc(a){localStorage.onda_enc=JSON.stringify(a);var n=a.reduce(function(s,i){return s+i.qty},0);var c=document.getElementById('encCount');if(c)c.textContent=n>0?' ('+n+')':'';}
-function adicionar(id,cor){var a=enc();var k=id+'|'+(cor||'');var f=a.find(function(i){return i.key===k});if(f)f.qty++;else a.push({key:k,id:id,tam:cor||'',qty:1});guardarEnc(a);var m=document.getElementById('addMsg');if(m)m.textContent='Adicionado à encomenda.';}
+function adicionar(id,cor){var a=enc();var k=id+'|'+(cor||'');var f=a.find(function(i){return i.key===k});if(f)f.qty++;else a.push({key:k,id:id,tam:cor||'',qty:1});guardarEnc(a);var m=document.getElementById('addMsg');if(m)m.innerHTML='Adicionado à encomenda. <a href="encomenda.html"><u>Ver encomenda</u></a>';}
 function imgSrc(s){return (window.IMG&&window.IMG[String(s).replace('img/','')])||s}
 function fmt(v){return String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' MT'}
 function card(p,i){return '<a class="card rv" style="transition-delay:'+(Math.min(i,5)*90)+'ms" href="produto.html?id='+p.id+'"><div class="ph"><img src="'+imgSrc(p.img)+'" alt="'+p.nome+'" loading="lazy"></div><h3>'+p.nome+'</h3><p class="tag">'+p.tag+'</p><div class="rowfoot"><span class="price">'+fmt(p.preco)+'</span><span class="more">Ver</span></div></a>'}

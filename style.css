@@ -103,8 +103,8 @@ body.menu-open .burger{background:rgba(255,255,255,.14)}
 body.menu-open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
 body.menu-open .burger span:nth-child(2){opacity:0}
 body.menu-open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
-.menu{position:fixed;inset:0;z-index:70;background:rgba(5,5,5,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;opacity:0;pointer-events:none;transition:opacity .5s ease}
-body.menu-open .menu{opacity:1;pointer-events:auto}
+.menu{position:fixed;inset:0;z-index:70;background:rgba(5,5,5,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;opacity:0;pointer-events:none;visibility:hidden;transition:opacity .5s ease,visibility .5s}
+body.menu-open .menu{opacity:1;pointer-events:auto;visibility:visible}
 body.menu-open{overflow:hidden}
 .menu-logo{font-family:'Italiana',serif;font-size:44px;letter-spacing:.42em;text-indent:.42em;color:#fff;margin-bottom:34px}
 .menu a{color:#fff;font-size:clamp(26px,7vw,38px);font-weight:200;letter-spacing:.06em;padding:9px 18px;opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1),color .3s}
