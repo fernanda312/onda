@@ -1,5 +1,6 @@
-<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>document.documentElement.classList.add('js')</script><title>Colunas, cinema e auriculares — ONDA</title><meta name="description" content="ONDA — colunas, barra de cinema, auriculares e amplificadores de alta fidelidade em Maputo. Pagamento M-Pesa e e-Mola."><link rel="stylesheet" href="style.css?v=onda1"></head><body><header><div class="logo"><a href="index.html">ONDA</a></div><nav><a class="navlink" href="index.html#colunas">Colunas</a><a class="navlink" href="index.html#cinema">Cinema</a><a class="navlink" href="index.html#auriculares">Auriculares</a><a class="navbtn" href="conta.html">Entrar</a><a class="navbtn alt" href="encomenda.html">Encomenda<span id="encCount"></span></a></nav></header>
-<section class="hero"><video id="heroVideo" autoplay muted loop playsinline aria-label="Vídeo ONDA"></video></section>
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>document.documentElement.classList.add('js')</script><title>Colunas, cinema e auriculares — ONDA</title><meta name="description" content="ONDA — colunas, barra de cinema, auriculares e amplificadores de alta fidelidade em Maputo. Pagamento M-Pesa e e-Mola."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Italiana&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=onda2"></head><body><header class="topbar home"><button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button></header>
+<nav class="menu" id="menu" aria-hidden="true"><div class="menu-logo">ONDA</div><a href="index.html">Início</a><a href="index.html#colunas">Colunas</a><a href="index.html#cinema">Cinema</a><a href="index.html#auriculares">Auriculares</a><a href="conta.html">Entrar</a><a href="encomenda.html">Encomenda<span id="encCount"></span></a><a href="chat.html">Chat</a></nav>
+<section class="hero"><video id="heroVideo" autoplay muted loop playsinline aria-label="Vídeo ONDA"></video><div class="hero-shade"></div><div class="hero-logo" aria-label="ONDA">ONDA<span class="hero-line"></span></div><button class="sound" id="soundBtn" type="button" aria-label="Ligar o som"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="soundTxt">Som</span></button></section>
 <div class="intro"><span class="eyebrow rv">Engenharia acústica</span>
 <h1 class="rv">O som, de volta ao centro da vida.</h1>
 <p class="rv">Colunas esféricas, cinema em casa, auriculares e amplificadores desenhados para ouvires cada detalhe — em Maputo e em todo o país, com pagamento M-Pesa e e-Mola.</p>
@@ -23,11 +24,20 @@
 <div class="rv"><b>Cancelamento adaptativo</b><p>Nos auriculares, o ruído da rua desaparece e fica só a música — com transparência natural quando precisas de ouvir à volta.</p></div>
 </div></div></section>
 <footer><div class="logo">ONDA</div><p>Eletrónicos de som de alta fidelidade · Maputo<br>Pagamento M-Pesa e e-Mola · Entrega em todo o país</p>
-<div class="flinks"><a href="conta.html">Conta</a><a href="chat.html">Chat</a><a href="encomenda.html">Encomenda</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></div></footer><script src="imagens.js?v=onda1"></script><script src="produtos.js?v=onda1"></script><script src="supabase.js"></script><script src="app.js?v=onda1"></script><script src="hero-video.js?v=onda1"></script><script>
+<div class="flinks"><a href="conta.html">Conta</a><a href="chat.html">Chat</a><a href="encomenda.html">Encomenda</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></div></footer><script src="imagens.js?v=onda2"></script><script src="produtos.js?v=onda2"></script><script src="supabase.js"></script><script src="app.js?v=onda2"></script><script src="hero-video.js?v=onda2"></script><script src="som.js?v=onda2"></script><script>
 var hv=document.getElementById('heroVideo');hv.poster=window.IMG.poster;hv.src=window.HERO_VIDEO;hv.play().catch(function(){});
 document.getElementById('darkImg').src=window.IMG.heroimg;
 document.getElementById('womanImg').src=window.IMG.woman;
 function fill(id,ids){document.getElementById(id).innerHTML=ids.map(function(n,i){return card(window.produtos.find(function(p){return p.id===n}),i)}).join('')}
 fill('rail-colunas',[1,2,3,4,5,6,7]);fill('rail-cinema',[11,12,8,9,10]);fill('rail-auriculares',[13,14,15,16,17,18]);
+
+var som=new Audio(window.ONDA_SOM);som.loop=true;som.volume=.85;var somLigado=false,somTentado=false;
+var sBtn=document.getElementById('soundBtn'),sTxt=document.getElementById('soundTxt');
+function somUI(){sBtn.classList.toggle('on',somLigado);sTxt.textContent=somLigado?'A tocar':'Som';sBtn.setAttribute('aria-label',somLigado?'Desligar o som':'Ligar o som')}
+function ligarSom(){som.play().then(function(){somLigado=true;somUI()}).catch(function(){somLigado=false;somUI()})}
+ligarSom();
+function primeiroToque(e){if(e.target.closest('#soundBtn'))return;if(!somLigado)ligarSom();removeEventListener('pointerdown',primeiroToque)}
+addEventListener('pointerdown',primeiroToque);
+sBtn.addEventListener('click',function(){if(somLigado){som.pause();somLigado=false;somUI()}else ligarSom()});
 observar();setTimeout(function(){document.querySelectorAll('.rv').forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)e.classList.add('in')})},600);
 </script></body></html>
