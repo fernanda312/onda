@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>document.documentElement.classList.add('js')</script><title>Chat — ONDA</title><meta name="description" content="ONDA — colunas, barra de cinema, auriculares e amplificadores de alta fidelidade em Maputo. Pagamento M-Pesa e e-Mola."><link rel="stylesheet" href="style.css?v=onda1"></head><body><header><div class="logo"><a href="index.html">ONDA</a></div><nav><a class="navlink" href="index.html#colunas">Colunas</a><a class="navlink" href="index.html#cinema">Cinema</a><a class="navlink" href="index.html#auriculares">Auriculares</a><a class="navbtn" href="conta.html">Entrar</a><a class="navbtn alt" href="encomenda.html">Encomenda<span id="encCount"></span></a></nav></header>
+<main class="wrap" style="max-width:680px"><span class="eyebrow">Chat</span><h1>Fala connosco</h1>
+<p class="sub">Pergunta sobre modelos, acabamentos, entrega e pagamento.</p><div id="gate"></div><div id="chatHist" style="margin-top:10px"></div>
+<form id="chatForm" onsubmit="enviarChat(event)"><label>Mensagem</label>
+<textarea name="texto" required rows="4" placeholder="Escreve a tua mensagem"></textarea>
+<button class="btn" style="margin-top:16px">Enviar</button></form><p id="chatMsg" style="font-weight:700;margin-top:14px"></p></main>
+<footer><div class="logo">ONDA</div><p>Eletrónicos de som de alta fidelidade · Maputo<br>Pagamento M-Pesa e e-Mola · Entrega em todo o país</p>
+<div class="flinks"><a href="conta.html">Conta</a><a href="chat.html">Chat</a><a href="encomenda.html">Encomenda</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></div></footer><script src="imagens.js?v=onda1"></script><script src="produtos.js?v=onda1"></script><script src="supabase.js"></script><script src="app.js?v=onda1"></script><script>
+if(!logado()){chatForm.style.display='none';gate.innerHTML='<div class="gate"><p><b>Entra na tua conta para falar connosco.</b></p><p style="margin-top:16px"><a class="btn" href="conta.html?next=chat.html">Entrar ou criar conta</a></p></div>';}
+</script></body></html>

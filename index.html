@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>document.documentElement.classList.add('js')</script><title>Colunas, cinema e auriculares — ONDA</title><meta name="description" content="ONDA — colunas, barra de cinema, auriculares e amplificadores de alta fidelidade em Maputo. Pagamento M-Pesa e e-Mola."><link rel="stylesheet" href="style.css?v=onda1"></head><body><header><div class="logo"><a href="index.html">ONDA</a></div><nav><a class="navlink" href="index.html#colunas">Colunas</a><a class="navlink" href="index.html#cinema">Cinema</a><a class="navlink" href="index.html#auriculares">Auriculares</a><a class="navbtn" href="conta.html">Entrar</a><a class="navbtn alt" href="encomenda.html">Encomenda<span id="encCount"></span></a></nav></header>
+<section class="hero"><video id="heroVideo" autoplay muted loop playsinline aria-label="Vídeo ONDA"></video></section>
+<div class="intro"><span class="eyebrow rv">Engenharia acústica</span>
+<h1 class="rv">O som, de volta ao centro da vida.</h1>
+<p class="rv">Colunas esféricas, cinema em casa, auriculares e amplificadores desenhados para ouvires cada detalhe — em Maputo e em todo o país, com pagamento M-Pesa e e-Mola.</p>
+<div class="stats"><div class="stat rv"><b>108 dB</b><span>Pressão sonora</span></div><div class="stat rv"><b>14 Hz</b><span>Graves profundos</span></div><div class="stat rv"><b>1.100 W</b><span>Potência</span></div></div></div>
+<section class="bloco" id="colunas"><div class="railhead"><div><h2 class="rv">Colunas</h2><p class="sub rv">A esfera que enche a sala. Desliza para ver todas.</p></div><div class="arrows"><button type="button" aria-label="Anterior" onclick="desliza('rail-colunas',-1)">←</button><button type="button" aria-label="Seguinte" onclick="desliza('rail-colunas',1)">→</button></div></div><div class="rail" id="rail-colunas"></div></section>
+<section class="dark"><div class="darkin">
+<div><span class="eyebrow rv" style="color:#999">Esfera 108</span><h2 class="rv">Som de corpo inteiro, em todos os teus espaços.</h2>
+<p class="rv" style="margin:22px 0 30px">Graves que se sentem no peito, vozes no centro da sala e um desenho que fica bem em qualquer divisão. Liga duas em estéreo e ouve a música como ela foi gravada.</p>
+<a class="btn branco rv" href="produto.html?id=1">Ver a Esfera 108</a></div>
+<div class="ph rv"><img id="darkImg" alt="Coluna Esfera 108 Floresta"></div></div></section>
+<section class="bloco" id="cinema"><div class="railhead"><div><h2 class="rv">Cinema e portátil</h2><p class="sub rv">Filmes com impacto e som que vai contigo.</p></div><div class="arrows"><button type="button" aria-label="Anterior" onclick="desliza('rail-cinema',-1)">←</button><button type="button" aria-label="Seguinte" onclick="desliza('rail-cinema',1)">→</button></div></div><div class="rail" id="rail-cinema"></div></section>
+<section class="split"><div class="ph rv"><img id="womanImg" alt="Mulher negra a ouvir música com auriculares ONDA"></div>
+<div><span class="eyebrow rv">Todos os dias</span><h2 class="rv">Feito para ouvires mais, sem ruído à volta.</h2>
+<p class="rv">Cancelamento adaptativo do ruído, bateria para o dia inteiro e chamadas claras na rua, no chapa ou no escritório. Cria a tua conta para encomendar, acompanhar e falar connosco no chat.</p>
+<a class="btn rv" href="conta.html">Criar conta</a></div></section>
+<section class="bloco" id="auriculares"><div class="railhead"><div><h2 class="rv">Auriculares e amplificadores</h2><p class="sub rv">Do bolso à sala de audição.</p></div><div class="arrows"><button type="button" aria-label="Anterior" onclick="desliza('rail-auriculares',-1)">←</button><button type="button" aria-label="Seguinte" onclick="desliza('rail-auriculares',1)">→</button></div></div><div class="rail" id="rail-auriculares"></div></section>
+<section class="tech"><div class="techin"><span class="eyebrow rv" style="color:#999">Tecnologia</span>
+<h2 class="rv">Precisão que se ouve.</h2><div class="tgrid">
+<div class="rv"><b>Amplificação híbrida</b><p>Potência de classe D com a fineza do analógico: graves firmes e agudos limpos, sem distorção mesmo no volume máximo.</p></div>
+<div class="rv"><b>Calibração ativa</b><p>Cada altifalante é medido e corrigido em tempo real, para o som sair exatamente como foi gravado.</p></div>
+<div class="rv"><b>Cancelamento adaptativo</b><p>Nos auriculares, o ruído da rua desaparece e fica só a música — com transparência natural quando precisas de ouvir à volta.</p></div>
+</div></div></section>
+<footer><div class="logo">ONDA</div><p>Eletrónicos de som de alta fidelidade · Maputo<br>Pagamento M-Pesa e e-Mola · Entrega em todo o país</p>
+<div class="flinks"><a href="conta.html">Conta</a><a href="chat.html">Chat</a><a href="encomenda.html">Encomenda</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></div></footer><script src="imagens.js?v=onda1"></script><script src="produtos.js?v=onda1"></script><script src="supabase.js"></script><script src="app.js?v=onda1"></script><script src="hero-video.js?v=onda1"></script><script>
+var hv=document.getElementById('heroVideo');hv.poster=window.IMG.poster;hv.src=window.HERO_VIDEO;hv.play().catch(function(){});
+document.getElementById('darkImg').src=window.IMG.heroimg;
+document.getElementById('womanImg').src=window.IMG.woman;
+function fill(id,ids){document.getElementById(id).innerHTML=ids.map(function(n,i){return card(window.produtos.find(function(p){return p.id===n}),i)}).join('')}
+fill('rail-colunas',[1,2,3,4,5,6,7]);fill('rail-cinema',[11,12,8,9,10]);fill('rail-auriculares',[13,14,15,16,17,18]);
+observar();setTimeout(function(){document.querySelectorAll('.rv').forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)e.classList.add('in')})},600);
+</script></body></html>
